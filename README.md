@@ -11,6 +11,12 @@ an AgentProbe Lab or article. The source is public for inspection and review.
 |---|---|---|
 | [`experiments/context-retention`](experiments/context-retention/) | When an agent repeats tool calls or concludes wrongly in a long workflow, was critical evidence lost during compaction, or present but used incorrectly? | Pilot complete, reviewed and recorded: 1 focused sanity run + 3 natural runs on one model and one synthetic incident. Not a benchmark; not published |
 
+Topics assessed without building a lab:
+
+| Assessment | Question | Status |
+|---|---|---|
+| [`assessments/right-tools-wrong-decisions`](assessments/right-tools-wrong-decisions/) | When an agent calls the right tools and gets the needed evidence, but still decides wrongly: does a new lab answer an open practical question? | Literature and feasibility investigation, not an empirical lab (2026-12-03). Outcome: article only, agreed by the owner; no experiment, no model calls. Sources, transcript excerpts and an article outline kept for writing. Not published |
+
 For the context-retention pilot:
 
 - Results and limitations: [`PILOT_SUMMARY.md`](experiments/context-retention/PILOT_SUMMARY.md)
