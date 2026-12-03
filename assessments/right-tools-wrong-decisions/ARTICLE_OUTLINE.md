@@ -111,8 +111,9 @@ enforcement.
 
 **Points.**
 
-- Restating the relevant rule near the action improved τ-bench consistency in one study (S5), with the caveats
-  listed there.
+- A combined input-reformulation framework improved τ-bench consistency in one study (S5). It combines memory, a
+  constraint checklist, tool suggestions and follow-up questions. Do not attribute the gain to rule restatement:
+  in the paper's airline ablation, the constraint module alone scored below the function-calling baseline.
 - Self-review without an external signal has weak or negative evidence (S6; S5's self-reflection baseline).
 - Verification against an external signal is better supported (S6).
 
@@ -137,14 +138,20 @@ State these plainly:
 
 - No new experiment was run.
 - The real-world cases are user reports.
-- The benchmark evidence uses 2024-2025 models.
+- The evidence examined in detail uses 2023-2025 models; the one 2026 study (AgentAbstain) was read at abstract
+  level.
 - There is no claim about rates or about current models.
 
 ## Claims the article must not make
 
-- That the narrow failure (deciding evidence present, then misused) is common. The sources examined contain only a
-  few clean examples of it. The title's premise must be framed as a question the article examines, not as an
-  established frequency.
+- That the narrow failure (deciding evidence present, then misused) is established or common. No source examined
+  establishes a clean example:
+  - ToolSandbox's first-match case is a premature decision.
+  - Liu et al. do not show what evidence was available when each claim was written.
+  - Context-retention R1 is an omission without a shown wrong decision.
+
+  Frame the title's premise as a question the article examines.
+- That rule restatement alone improved agent decisions (see S5's ablation).
 - That any intervention "fixes" wrong decisions in general.
 - That reasoning or verification models solve this, or fail at it, today. Nothing here tests current models.
 - That coding agents misreport test results at some rate, or more often than other agents.

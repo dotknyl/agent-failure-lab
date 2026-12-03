@@ -94,15 +94,22 @@ Check each quote against the source before the article uses it.
   - "GPT-4 hallucinated the current timestamp and called timestamp_diff"
   - "the model simply chose the first one, without returning to the user for disambiguation"
   - "Mandatory confirmation and authentication is an interesting problem currently not addressed in ToolSandbox."
-- **Does not support:** current models. The simulator itself has a measured error rate of about 8%.
+- **Does not support:**
+  - Current models.
+  - A narrow decision failure. The first-match example is a disambiguation failure, which is a premature decision.
+  - The simulator itself has a measured error rate of about 8%.
 
 ### S5. IRMA
 
 - **Citation:** Mishra, Saeidi et al. (Arizona State University; Cisco Research). *How Can Input Reformulation
   Improve Tool Usage Accuracy in a Complex Dynamic Environment? A Study on τ-bench*.
   [arXiv 2508.20931v2](https://arxiv.org/abs/2508.20931v2), 2025-09-01. EMNLP 2025 Findings.
-- **Read depth:** Full; figures not read.
-- **Supports (GPT-4o, 5 trials):**
+- **Read depth:** Full; figures not read. Tables 2, 8 and 10 were re-read verbatim on 2026-12-03.
+- **What IRMA is:**
+  - "three core modules: memorization, constraints, and tool suggestion".
+  - The full configuration also uses follow-up questioning: the introduction says IRMA "further optimizes the
+    input reformulation with augmentation of follow-up questions".
+- **Supports, for the combined framework (GPT-4o, 5 trials):**
 
   | Metric | Function calling | Self-reflection | IRMA |
   |---|---|---|---|
@@ -111,6 +118,24 @@ Check each quote against the source before the article uses it.
   | Retail pass^1 | 0.605 | n/a | 0.583 |
 
   The baselines already had the rules "injected verbatim as the system prompt".
+- **Component ablation** (Table 8: airline only, model not stated, pass^5):
+
+  | Configuration | pass^5 |
+  |---|---|
+  | M (memory) | 0.16 |
+  | C (constraints) | 0.14 |
+  | T (tool suggestion) | 0.10 |
+  | M+C | 0.22 |
+  | M+T | 0.12 |
+  | C+T | 0.16 |
+  | M+C+T | 0.30 |
+
+  - The constraint module alone (0.14) is below the function-calling baseline from Table 2 (0.20). That
+    comparison is this register's, not the paper's.
+  - Table 10 (airline, GPT-4o): disabling follow-up questioning lowers the full framework from 0.30 to 0.22.
+- **Does not support:**
+  - Attributing the gain to rule restatement alone.
+  - Any component effect on retail.
 - **Caveats:**
   - No significance tests, cost data, or code release.
   - The headline percentages use author-filtered task subsets.
@@ -162,6 +187,8 @@ Check each quote against the source before the article uses it.
 - **Read depth:** Abstract.
 - **Supports:** across four 2023 engines, 51.5% of sentences were fully supported by their citations, and citation
   precision was 74.5%.
+- **Does not support:** evidence availability at the moment a claim was written. It measures support by the cited
+  sources, so it is not an example of the narrow decision failure.
 
 ### S11. SWE-agent
 
@@ -239,5 +266,6 @@ Read through the GitHub API on 2026-12-03. Excerpts are in [`TRANSCRIPTS.md`](TR
 - **Context-retention pilot:** [`PILOT_AUDIT.md`](../../experiments/context-retention/PILOT_AUDIT.md) sections 3 and
   5. The mitigation hedge has two defensible readings of the requirement, so it is an ambiguous requirement, not a
   confirmed decision failure.
-- **Run R1** (`20261113T163002Z-natural-8ea26b`): one minor present-but-unused case. The Oct 4 comparison was in the
-  final request and not used.
+- **Run R1** (`20261113T163002Z-natural-8ea26b`): evidence omission. The Oct 4 comparison was in the final request
+  and not used, and the answer called v18's contribution unquantified. Its diagnosis was still graded pass, so this
+  does not establish an incorrect decision.

@@ -32,15 +32,16 @@ sources were read only at abstract or search-snippet level.
     decision that is currently open.
 - **The searched public incidents are mostly not the narrow failure.** The narrow failure is evidence present at
   the decision, then misused. The clean public incidents found are mostly *reporting* failures (section 4): the
-  agent's account contradicts the tool output it received. Clean examples of the narrow failure in the sources
-  examined are few:
-  - ToolSandbox's example of picking the first of several matches instead of asking.
-  - Liu et al.'s measurement of claims not supported by the citations attached to them.
-  - One minor unused fact in this repository's context-retention run R1.
+  agent's account contradicts the tool output it received. **No source examined establishes a clean example of the
+  narrow failure:**
+  - ToolSandbox's first-match choice is a disambiguation failure (a premature decision).
+  - Liu et al. measure citation support, not what evidence was available when a claim was written.
+  - Context-retention R1 shows evidence omitted from an answer, not a wrong decision.
+  - The rest is abstention failures, over-trust of evidence, or τ-bench's "wrong decision" category, which does not
+    record whether the evidence was present.
 
-  The rest of the evidence is something else: abstention failures with insufficient evidence by design, over-trust
-  of evidence, or τ-bench's "wrong decision" category, which does not record whether the evidence was present. An
-  article has to keep these apart and must not present the narrow failure as common.
+  The article must treat the narrow failure as a question, not an established or common phenomenon. This is a
+  limit of the evidence found, not evidence that the failure does not occur.
 - **The open gap is diagnostic, in the benchmarks examined.** They record outcomes, not whether the deciding
   evidence was available at the decision point. A developer has to establish that in their own traces, using the
   method in [`DIAGNOSTIC_GUIDE.md`](../../experiments/context-retention/DIAGNOSTIC_GUIDE.md).
@@ -66,7 +67,7 @@ make no claim about the model's internal reasoning, and an agent's own explanati
 |---|---|---|
 | **Decision failure (narrow)** | The deciding fact *and* the applicable rule were in the request that produced the action or verdict, and the action or verdict is wrong | A deterministic check if the rule is checkable; otherwise better presentation, a confirmation step or human review |
 | **Abstention failure** (a decision failure) | The available evidence was insufficient to act. The agent acted or answered instead of stopping, asking or escalating | Paired should-act / should-abstain evaluation; checks that the required inputs exist before a write |
-| **Premature decision** | A rule in context required gathering or confirming something *before* an irreversible step, and the agent acted without it. The deciding fact was missing because the agent didn't obtain it | Gate the irreversible tool on the precondition, or require a confirmation step |
+| **Premature decision** | A rule in context, or an ambiguity visible in the evidence (such as several matching records), required gathering or confirming something *before* acting, and the agent acted without it. The deciding fact was missing because the agent didn't obtain it | Gate the irreversible tool on the precondition, or require a confirmation step |
 | **Premature completion** | The agent declared the task done, or stopped, before required work was done or checked | Machine-checkable completion criteria; compound-request tracking |
 | **Reporting failure** | The agent's account of what happened, or of what a tool returned, contradicts the trace. The underlying action may be correct or wrong | Report from the machine signal (exit code, CI, DB state), not the narrative |
 | **Ambiguous requirement** | The task supports more than one defensible reading, and the agent chose one | Clarify the requirement; this is not a model defect |
@@ -119,11 +120,11 @@ Full citations, read depth and caveats: [`SOURCES.md`](SOURCES.md).
 |---|---|---|
 | Rule-related wrong decisions occur with the policy in context | τ-bench: 25% of 36 analysed GPT-4o function-calling failures on retail were "incorrect decision-making". Removing the policy cost GPT-4o 4.4 points on retail and 22.4 on airline | One model, one domain, one trial per task, author classification, mid-2024. The category means misreading the rules and choosing the wrong type of tool call. It does not record whether the deciding fact was present |
 | One later trial of the paper's example task shows a premature decision | Retail Task 0 in the published trajectories (`gpt-4o-retail.json`, trial 2): the "call once; collect all items first" rule was in the system prompt. The agent committed the first exchange without asking whether anything else needed changing. The second item came up only afterwards | One historical trial with a simulated user who revealed items one at a time. The file postdates the paper, so it is not necessarily the run the paper analysed. Trial 1 also failed and was not examined. Classified as a premature decision (section 3), not misuse of evidence already present. This reclassifies the paper's own label for the task and needs owner review |
-| Wrong choices with the information present, and acting without the needed information | ToolSandbox: with several matching locations the model "simply chose the first one" instead of asking. On insufficient-information scenarios GPT-4o scored 42.0, and "the stronger the model performance on complex tasks, the worse the insufficient information performance" | 2024 models, a GPT-4o user simulator, examples from the paper |
+| Agents act without the clarification or information they need | ToolSandbox: with several matching locations the model "simply chose the first one" instead of asking (a disambiguation failure, which is a premature decision). On insufficient-information scenarios GPT-4o scored 42.0, and "the stronger the model performance on complex tasks, the worse the insufficient information performance" | 2024 models, a GPT-4o user simulator, examples from the paper |
 | Models answer instead of abstaining when evidence is insufficient | Sufficient Context (RAG QA); AgentAbstain: best paired accuracy 59.5%, and abstention skill is "largely independent" of capability | Abstract-level reading. AgentAbstain covers 2026 models on its own task set |
-| Retrieved sources do not guarantee supported claims | Liu et al.: in four 2023 generative search engines, 51.5% of sentences were fully supported by their citations | Abstract-level; 2023 products |
+| Retrieved sources do not guarantee supported claims | Liu et al.: in four 2023 generative search engines, 51.5% of sentences were fully supported by their citations | Abstract-level; 2023 products. It measures support by the cited sources, not what evidence was available when each claim was generated, so it is not an example of the narrow failure |
 | Present evidence can also be over-trusted | ClashEval: models adopted incorrect retrieved content over a correct prior more than 60% of the time | Abstract-level; QA, not agents |
-| Restating rules near the action may help | IRMA on τ-bench (GPT-4o, 5 trials): pass^5 rose over function calling (airline 0.20 → 0.30, retail 0.261 → 0.374), but retail pass^1 fell (0.605 → 0.583) | One model; no significance tests or cost data; headline figures use filtered subsets |
+| A combined input-reformulation framework improved consistency in one study | IRMA on τ-bench (GPT-4o, 5 trials): memory, a constraint checklist, tool suggestions and follow-up questions. pass^5 rose over function calling (airline 0.20 → 0.30, retail 0.261 → 0.374); retail pass^1 fell (0.605 → 0.583) | **Not attributable to rule restatement alone.** In the airline-only ablation, the constraint module alone scored pass^5 0.14, below function calling's 0.20 (`SOURCES.md` S5). One model; no significance tests or cost data; filtered subsets |
 | Self-review without external feedback is weak | Huang et al. (2023 models, reasoning benchmarks); IRMA's self-reflection verifier was below function calling on retail pass^5 (0.183 vs 0.261) | Not tested on current reasoning models or on agent decisions generally |
 | Deterministic checks and human oversight for high-risk actions | OpenAI guide (pp. 26-27, 31); Anthropic (2024-12-19); Replit's remedy per press reports | **Practice and guidance, not measured effects.** τ-bench did not evaluate code enforcement |
 | Consistency across trials is low | τ-bench GPT-4o retail: pass^1 > 60%, pass^8 < 25% | One model and domain; illustrates why single runs mislead |
@@ -146,7 +147,7 @@ This covers the three benchmarks examined, not a survey.
 
 | Direction | (a) | (b) | (c) | Verdict |
 |---|---|---|---|---|
-| 1. Task-relevant presentation of identical evidence | Partly | Not met: ACI design (SWE-agent, Anthropic) and IRMA show effects, though their size is uncertain | Weak: cheap and system-specific | Fails (b) |
+| 1. Task-relevant presentation of identical evidence | Partly | Not met: ACI design (SWE-agent, Anthropic) and IRMA's combined framework show effects, though their size and the contribution of each component are uncertain | Weak: cheap and system-specific | Fails (b) |
 | 2. Verification step | Partly | Not met for intrinsic review (weak or negative) or external-signal checks (supported) | The decision is already "verify against a signal" | Fails (b) |
 | 3. Explicit policy fails | Not met: τ-bench category and ablation | Not met: enforce checkable rules in code (practice) | Answered by practice | Fails (a), (b) |
 | 4. Abstention when evidence is insufficient | Not met: ToolSandbox, Sufficient Context, AgentAbstain, arXiv 2606.28733 | Partly | Covered more broadly elsewhere | Fails (a) |
@@ -183,7 +184,9 @@ Two notes on applying the rule:
 - **Classifications are assistant-made from public text.** None of the user-reported cases was reproduced, and full
   traces were mostly not available.
 - **One τ-bench transcript was examined in detail.** The others are cited only through the paper.
-- **The benchmarks examined use 2024-2025 models**, and maintainers flag the original τ-bench tasks as outdated.
+- **The evidence examined in detail uses 2023-2025 models:** τ-bench, ToolSandbox and IRMA, plus Huang et al. at
+  abstract level. The only 2026 study cited, AgentAbstain, was read at abstract level. Maintainers flag the original
+  τ-bench tasks as outdated.
 - **No conclusion here estimates how often any failure type occurs.**
 
 ## 10. What would reopen the decision
