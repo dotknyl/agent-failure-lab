@@ -15,7 +15,7 @@ Topics assessed without building a lab:
 
 | Assessment | Question | Status |
 |---|---|---|
-| [`assessments/right-tools-wrong-decisions.md`](assessments/right-tools-wrong-decisions.md) | When an agent calls the right tools and gets the needed evidence, but still decides wrongly: does a new lab answer an open practical question? | Research and feasibility assessment only (2026-12-03). Outcome: article only, no lab. No model calls; not published |
+| [`assessments/right-tools-wrong-decisions`](assessments/right-tools-wrong-decisions/) | When an agent calls the right tools and gets the needed evidence, but still decides wrongly: does a new lab answer an open practical question? | Research and feasibility assessment (2026-12-03). Outcome: article only, agreed by the owner; no lab, no model calls. Sources, transcript excerpts and an article outline kept for writing. Not published |
 
 For the context-retention pilot:
 
