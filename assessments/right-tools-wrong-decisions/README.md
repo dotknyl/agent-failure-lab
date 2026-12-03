@@ -31,8 +31,15 @@ sources were read only at abstract or search-snippet level.
     decision that is currently open.
 - **The searched public incidents are mostly not the narrow failure.** The narrow failure is evidence present at
   the decision, then misused. The clean public incidents found are mostly *reporting* failures (section 4): the
-  agent's account contradicts the tool output it received. The narrow failure is documented mainly in benchmark
-  examples and in QA and retrieval studies. An article has to keep these apart.
+  agent's account contradicts the tool output it received. Clean examples of the narrow failure in the sources
+  examined are few:
+  - ToolSandbox's example of picking the first of several matches instead of asking.
+  - Liu et al.'s measurement of claims not supported by the citations attached to them.
+  - One minor unused fact in this repository's context-retention run R1.
+
+  The rest of the evidence is something else: abstention failures with insufficient evidence by design, over-trust
+  of evidence, or τ-bench's "wrong decision" category, which does not record whether the evidence was present. An
+  article has to keep these apart and must not present the narrow failure as common.
 - **The open gap is diagnostic, in the benchmarks examined.** They record outcomes, not whether the deciding
   evidence was available at the decision point. A developer has to establish that in their own traces, using the
   method in [`DIAGNOSTIC_GUIDE.md`](../../experiments/context-retention/DIAGNOSTIC_GUIDE.md).
@@ -110,7 +117,7 @@ Full citations, read depth and caveats: [`SOURCES.md`](SOURCES.md).
 | Finding | Evidence | Scope: do not generalize beyond this |
 |---|---|---|
 | Rule-related wrong decisions occur with the policy in context | τ-bench: 25% of 36 analysed GPT-4o function-calling failures on retail were "incorrect decision-making". Removing the policy cost GPT-4o 4.4 points on retail and 22.4 on airline | One model, one domain, one trial per task, author classification, mid-2024. The category means misreading the rules and choosing the wrong type of tool call. It does not record whether the deciding fact was present |
-| The τ-bench paper's own example is procedural | Retail Task 0 in the published trajectories (`gpt-4o-retail.json`, trial 2): the "call once; collect all items first" rule was in the system prompt. The agent committed the first exchange without asking whether anything else needed changing. The second item came up only afterwards | One historical trial with a simulated user who revealed items one at a time. The file postdates the paper, so it is not necessarily the run the paper analysed. Classified as a premature decision (section 3), not misuse of evidence already present |
+| One later trial of the paper's example task shows a premature decision | Retail Task 0 in the published trajectories (`gpt-4o-retail.json`, trial 2): the "call once; collect all items first" rule was in the system prompt. The agent committed the first exchange without asking whether anything else needed changing. The second item came up only afterwards | One historical trial with a simulated user who revealed items one at a time. The file postdates the paper, so it is not necessarily the run the paper analysed. Trial 1 also failed and was not examined. Classified as a premature decision (section 3), not misuse of evidence already present. This reclassifies the paper's own label for the task and needs owner review |
 | Wrong choices with the information present, and acting without the needed information | ToolSandbox: with several matching locations the model "simply chose the first one" instead of asking. On insufficient-information scenarios GPT-4o scored 42.0, and "the stronger the model performance on complex tasks, the worse the insufficient information performance" | 2024 models, a GPT-4o user simulator, examples from the paper |
 | Models answer instead of abstaining when evidence is insufficient | Sufficient Context (RAG QA); AgentAbstain: best paired accuracy 59.5%, and abstention skill is "largely independent" of capability | Abstract-level reading. AgentAbstain covers 2026 models on its own task set |
 | Retrieved sources do not guarantee supported claims | Liu et al.: in four 2023 generative search engines, 51.5% of sentences were fully supported by their citations | Abstract-level; 2023 products |

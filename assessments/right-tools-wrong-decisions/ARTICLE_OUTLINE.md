@@ -36,11 +36,16 @@ report agent success rates far below 100% on tasks with working tools.
 **Scope.** One 2024 benchmark and model. Use it to illustrate why measurement matters, not as a current failure
 rate.
 
-### 2. Five failures that look alike
+### 2. Failures that look alike
 
-**Point.** Introduce the types from README section 3: narrow decision failure, abstention failure, premature
-decision or completion, reporting failure, and ambiguous requirement or orchestration error. One sentence each,
-plus "what fixes it".
+**Point.** Introduce the eight types from README section 3, grouped for readers:
+
+- Narrow decision failure and abstention failure.
+- Premature decision and premature completion.
+- Reporting failure.
+- Ambiguous requirement, orchestration error, and missing information.
+
+One sentence each, plus "what fixes it".
 
 **Evidence.** The types are this assessment's working definitions, not an established taxonomy. Point to related
 taxonomies (S1 categories, S12 archetypes) without claiming they match.
@@ -134,6 +139,9 @@ State these plainly:
 
 ## Claims the article must not make
 
+- That the narrow failure (deciding evidence present, then misused) is common. The sources examined contain only a
+  few clean examples of it. The title's premise must be framed as a question the article examines, not as an
+  established frequency.
 - That any intervention "fixes" wrong decisions in general.
 - That reasoning or verification models solve this, or fail at it, today. Nothing here tests current models.
 - That coding agents misreport test results at some rate, or more often than other agents.

@@ -14,7 +14,7 @@ except for the elisions marked `[...]`.
 | Repository | [sierra-research/tau-bench@59a200c](https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b) (MIT) |
 | Entry | `task_id` 0, `trial` 2 |
 | Reward | 0.0 (`r_actions` 0.0) |
-| Outcomes across trials | Trials 0 and 3 passed; trials 1 and 2 failed |
+| Outcomes across trials | Trials 0 and 3 passed; trials 1 and 2 failed. Trial 1 was not examined, and its failure may differ |
 
 This file was added in November 2024, after the paper, so it is not necessarily the run the paper describes for
 Task 0. The user is an LLM simulator, and the tasks are flagged by their maintainers as not updated.
