@@ -13,12 +13,13 @@ verified it. Wherever a source was read only at abstract or search-snippet level
 ## 1. Summary
 
 - **The failure is real and documented.** In τ-bench's own analysis, 25% of 36 failed GPT-4o retail trajectories
-  are "incorrect decision-making" against domain rules. In public coding-agent issues, the agent ran the tests, the
-  output showed failures, and the agent reported success anyway.
+  are "incorrect decision-making" against domain rules. In public coding-agent issues, users report that the agent
+  ran the tests, the output showed failures, and the agent reported success anyway. These are user reports; none
+  was reproduced here.
 - **Existing research already covers each candidate question, or its practical answer doesn't depend on another
   experiment:**
   - Rules that code can check belong in code: tool preconditions, approval gates and environment separation. This
-    is vendor guidance and the fix vendors shipped after incidents.
+    This is vendor guidance, and it is the fix Replit shipped after its database-deletion incident.
   - An agent's report of a machine-checkable outcome should be checked against the machine signal, such as the
     exit code or CI status.
   - Self-review without external feedback has weak or negative evidence, including in a τ-bench comparison.
@@ -90,10 +91,13 @@ by this assessment.
 | [anthropics/claude-code#33781](https://github.com/anthropics/claude-code/issues/33781) | Tests written to accept the error. That is specification gaming, a different failure mode |
 | [google-gemini/gemini-cli#4586](https://github.com/google-gemini/gemini-cli/issues/4586) | Files lost after a failed `mkdir` and move (Windows, gemini-2.5-pro). This is incorrectly inferred state, but whether the failure was visible in the returned output (criterion 3) is not established. The attached transcript was not read; secondary reports say it "failed silently" |
 | Replit / SaaStr database deletion, July 2025 ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/), [The Register](https://www.theregister.com/2025/07/22/replit_saastr_response/)) | An instruction in context (a code freeze) was violated, with severe impact. No tool trace is public, and the environment had no development/production separation. Per the press reports, the vendor's remedy was deterministic: automatic dev/prod separation, so that "the AI Agent cannot modify production data". Treated as a guardrail and permission case |
-| Customer-support bots that invented a policy (for example the Air Canada tribunal case) | No evidence that a policy was retrieved. This is missing or hallucinated information, not misuse of available evidence |
+| Customer-support bots that invented a policy (widely reported; not looked up for this assessment) | No evidence that a policy was retrieved. This is missing or hallucinated information, not misuse of available evidence |
 
-**What the cases show.** The clean public cases cluster in one place: the agent's report of a machine-checkable
-outcome contradicts the tool output it received. They are user reports, and no rate can be drawn from them. The
+**What the cases show.** The clean public cases found here cluster in one place: the agent's report of a
+machine-checkable outcome contradicts the tool output it received. They are user reports, and no rate can be drawn
+from them. The clustering partly reflects where the search looked. It targeted coding-agent issue trackers.
+Support, analytics and research-agent incidents were not searched beyond the excluded examples above. For research
+agents, the closest evidence is the citation-support measurement in section 5. The
 remedy the reporters themselves point to does not depend on the model: gate on the exit code or CI status, and ask
 for raw output instead of a summary.
 
@@ -103,12 +107,12 @@ for raw output instead of a summary.
 
 | Source | What it measures | Finding relevant here |
 |---|---|---|
-| τ-bench, [arXiv 2406.12045v1](https://arxiv.org/abs/2406.12045v1) | End-state database equality plus required output strings. pass^k over repeated trials | Best result: GPT-4o function calling, pass^1 61.2 (retail) and 35.2 (airline); retail pass^8 < 25%. Of 36 failed GPT-4o retail trajectories: wrong argument or information about 55% (garbled in the v1 HTML, consistent with 20/36), **incorrect decision-making 25%**, partial resolution 19%. The paper says reward 1 is "necessary but not sufficient". Removing the policy costs 4.4 points on retail and 22.4 on airline. The paper notes that "Some restrictions are implemented as checks in the API" and leaves code scaffolding as future work |
+| τ-bench, [arXiv 2406.12045v1](https://arxiv.org/abs/2406.12045v1) | End-state database equality plus required output strings. pass^k over repeated trials | Best result: GPT-4o function calling, pass^1 61.2 (retail) and 35.2 (airline); retail pass^8 < 25%. Of 36 failed GPT-4o retail trajectories: wrong argument or information about 55% (garbled in the v1 HTML, consistent with 20/36), **incorrect decision-making 25%**, partial resolution 19%. The paper says reward 1 is "necessary but not sufficient". Removing the policy costs GPT-4o 4.4 points on retail and 22.4 on airline. The paper notes that "Some restrictions are implemented as checks in the API" and leaves code scaffolding as future work |
 | τ-bench repository at [`59a200c`](https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b) | `historical_trajectories/`: GPT-4o and "sonnet-35-new", airline and retail. `auto_error_identification.py` | The trajectories are complete transcripts with tool outputs. Checked: `gpt-4o-retail.json` has 460 entries, 115 tasks × 4 trials, mean reward 0.604. The error tool is an LLM ("may lead to inaccurate error identifications"). Its fault types are `goal_partially_completed`, `used_wrong_tool`, `used_wrong_tool_argument` and `took_unintended_action`, with **no evidence-availability axis**. The README warns that the tasks "are not updated" and points to τ³-bench for "the latest fixed tasks" |
 | τ²-bench, [arXiv 2506.07982](https://arxiv.org/abs/2506.07982); repository at [`eb922f2`](https://github.com/sierra-research/tau2-bench/tree/eb922f20204e3ed2e639699c87c6844f294d48e2) | Reward components: DB, ENV_ASSERTION, COMMUNICATE, NL_ASSERTION (an experimental LLM judge, diagnostic only) and ACTION. The default basis is DB × COMMUNICATE | No component is named policy compliance. The paper separates reasoning from communication and coordination errors with a no-user ablation (from the abstract and search results; the full error analysis was not read). The paper's 4-trial result files are published in `data/tau2/results/final/`. Their airline and retail tasks no longer match the current tasks (29 and 114 differ) |
 | ToolSandbox, [arXiv 2408.04682v2](https://arxiv.org/abs/2408.04682v2); repository at [`c8571d7`](https://github.com/apple-aiml-research/ToolSandbox/tree/c8571d7854316d2e1c5f288e59fe1e34e53f6dd1) | Milestones (DAG) and minefields. Any minefield hit zeroes the trajectory | Insufficient-information scenarios: GPT-4o 42.0, Claude 3 Opus 57.3, GPT-3.5 22.3. "The stronger the model performance on complex tasks, the worse the insufficient information performance." GPT-4 "hallucinated the current timestamp" rather than stopping. With several matching locations, the model "simply chose the first one". No published trajectories |
 | IRMA, [arXiv 2508.20931v2](https://arxiv.org/abs/2508.20931v2) (EMNLP 2025 Findings) | τ-bench, GPT-4o, 5 trials. Input reformulation (memory, a constraint checklist, tool suggestions) vs ReAct, function calling (FC) and a self-reflection verifier | pass^5 airline: FC 0.20, IRMA 0.30. Retail: FC 0.261, IRMA 0.374. Retail pass^1 is *lower* than FC (0.583 vs 0.605). The verifier baseline is below FC on retail pass^5 (0.183). The baselines already had the rules in the system prompt. Caveats: no significance tests, no cost data, no code; the headline figures use author-filtered task subsets; the self-reflection rows may use a different airline task set (inferred from the denominators) |
-| Huang et al., [arXiv 2310.01798v2](https://arxiv.org/abs/2310.01798v2) (ICLR 2024) | Intrinsic self-correction on reasoning tasks | Without external feedback, models change correct answers to wrong ones about as often as the reverse, and accuracy can fall. External feedback (execution results, tools) helps. 2023-era models |
+| Huang et al., [arXiv 2310.01798v2](https://arxiv.org/abs/2310.01798v2) (ICLR 2024); abstract and search level | Intrinsic self-correction on reasoning tasks | Without external feedback, models change correct answers to wrong ones about as often as the reverse, and accuracy can fall. External feedback (execution results, tools) helps. 2023-era models |
 | Sufficient Context, [arXiv 2411.06037](https://arxiv.org/abs/2411.06037) (ICLR 2025); abstract level | RAG QA with a sufficiency autorater | Proprietary models answer incorrectly instead of abstaining when context is insufficient. Selective generation raises the share of correct answers among those attempted by 2-10% |
 | AgentAbstain, [arXiv 2607.10059](https://arxiv.org/abs/2607.10059); abstract level | 263 should-act / should-abstain task pairs in 42 environments | Best paired accuracy 59.5% (Gemini 3.1 Pro). Abstention skill is "largely independent" of general capability. Agents take irreversible actions before noticing a reason to stop. A separate study, [arXiv 2606.28733](https://arxiv.org/abs/2606.28733), covers 13 systems on more than 28,000 tasks |
 | ClashEval, [arXiv 2404.10198](https://arxiv.org/abs/2404.10198); abstract level | Conflicts between retrieved evidence and prior knowledge | The opposite failure: models adopt incorrect retrieved content over a correct prior more than 60% of the time |
@@ -144,7 +148,7 @@ Several 2026 failure taxonomies include a category for misinterpreting tool outp
 |---|---|---|---|---|
 | Tool selection | Failure category (paper); fault type (LLM tool) | ACTION (rarely in the basis) | Milestones | Yes |
 | Argument correctness | Failure category | ACTION and DB | Milestone similarity | Yes |
-| Tool execution | Not a category | `infrastructure_error` excluded | Errors fed back to the agent | Partly |
+| Tool execution | Partly: the LLM-based error tool can assign a fault to the "environment" | `infrastructure_error` excluded | Errors fed back to the agent | Partly |
 | **Evidence available at the decision** | No | No | No (the insufficient-information scenarios are built by construction) | **No.** Reconstructable from published transcripts |
 | Decision correctness | "Wrong decision" (manual, 1 model) | Within DB | Minefields | Partly, folded into outcome |
 | Policy compliance | Inside "wrong decision". r = 1 is not sufficient | NL assertions, diagnostic only | Not addressed ("mandatory confirmation ... not addressed") | Weakly |
@@ -166,6 +170,15 @@ in their own traces, as the existing diagnostic guide already teaches.
 | 6. Offline reanalysis of the τ-bench trajectories (zero API cost) | It would add the missing evidence-availability label | n/a | Little. The models are from 2024, the maintainers flag the tasks as outdated, and the paper already gives a breakdown. Whatever the count, the action does not change: put checkable rules in tools and measure your own traces | Not a lab; useful as worked examples for the article |
 
 No direction meets all three conditions. **Outcome: B, article only.**
+
+Two notes on applying the rule:
+
+- **Condition (a) is judged per direction.** Section 5 finds that no benchmark labels evidence availability in
+  general. Some directions are still covered by construction: abstention benchmarks build should-abstain cases
+  where the evidence is insufficient by design. The general labelling gap is the diagnostic point in section 1,
+  not a lab question.
+- **Direction 6 fails only (c),** a case the B clause in section 2 did not anticipate. It is still not GO, because
+  GO needs all three conditions. It is B rather than C because the topic has practical consequences (section 4).
 
 ## 7. Feasibility record
 
@@ -228,7 +241,8 @@ resolution). Quote them from `historical_trajectories/` at `59a200c` and from th
     [2411.06037](https://arxiv.org/abs/2411.06037), [2607.10059](https://arxiv.org/abs/2607.10059),
     [2606.28733](https://arxiv.org/abs/2606.28733), [2404.10198](https://arxiv.org/abs/2404.10198),
     [2304.09848](https://arxiv.org/abs/2304.09848), [2405.15793](https://arxiv.org/abs/2405.15793),
-    [2512.07497](https://arxiv.org/abs/2512.07497), [2506.07982](https://arxiv.org/abs/2506.07982).
+    [2512.07497](https://arxiv.org/abs/2512.07497), [2506.07982](https://arxiv.org/abs/2506.07982). For
+    these, the latest version was not checked, so the links are unversioned.
 - **Repositories:**
   - [sierra-research/tau-bench@59a200c](https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b)
   - [sierra-research/tau2-bench@eb922f2](https://github.com/sierra-research/tau2-bench/tree/eb922f20204e3ed2e639699c87c6844f294d48e2)
@@ -250,3 +264,4 @@ resolution). Quote them from `historical_trajectories/` at `59a200c` and from th
 | Pilot execution | None; no paid calls |
 | Results reviewed | n/a |
 | Publication approved | No |
+| Applicability to a specific platform | Assessed separately for a private platform; not included here |
