@@ -1,5 +1,8 @@
 # Source register
 
+> Part of [the literature and feasibility investigation](README.md) "right tools, wrong decisions" (AgentProbe,
+> 2026-12-03). It is not an empirical lab: no experiment was run and no model was called.
+
 Accessed 2026-12-03. **Read depth:**
 
 | Depth | Meaning |

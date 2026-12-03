@@ -1,5 +1,8 @@
 # Article outline: When AI Agents Call the Right Tools but Make Wrong Decisions
 
+> Part of [the literature and feasibility investigation](README.md) "right tools, wrong decisions" (AgentProbe,
+> 2026-12-03). It is not an empirical lab, and no experiment backs the article.
+
 This is the plan for a later article. It is not the article, and it has not been approved for publication. Every
 claim below names its sources and the scope it may not exceed. Source IDs (S1, P1, ...) refer to
 [`SOURCES.md`](SOURCES.md); T1-T4 are in [`TRANSCRIPTS.md`](TRANSCRIPTS.md).

@@ -1,6 +1,7 @@
 # Assessment: when AI agents call the right tools but make wrong decisions
 
-A research and feasibility assessment for the AgentProbe series **When AI Agents Fail**, written on 2026-12-03.
+> **A literature and feasibility investigation, not an empirical lab.** No experiment was run and no model was
+> called. Unpublished research material for the AgentProbe series **When AI Agents Fail**, written on 2026-12-03.
 
 **Outcome: B, article only.** The owner agreed on 2026-12-03.
 

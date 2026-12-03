@@ -1,5 +1,9 @@
 # Transcript excerpts
 
+> Part of [the literature and feasibility investigation](README.md) "right tools, wrong decisions" (AgentProbe,
+> 2026-12-03). It is not an empirical lab. The excerpts come from a published benchmark file and public issue
+> reports. None was produced or reproduced by a run here, apart from the offline extraction of T1 shown below.
+
 These are short excerpts kept for the article. Each one gives its provenance and how it was classified (types as
 defined in [README section 3](README.md#3-failure-types-used-in-this-assessment)). The excerpts are verbatim
 except for the elisions marked `[...]`.
