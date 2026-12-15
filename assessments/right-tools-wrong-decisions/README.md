@@ -1,15 +1,14 @@
 # Assessment: when AI agents call the right tools but make wrong decisions
 
 > **A literature and feasibility investigation, not an empirical lab.** No experiment was run and no model was
-> called. Unpublished research material for the AgentProbe series **When AI Agents Fail**, written on 2026-12-03.
+> called. Research notes for the AgentProbe series **When AI Agents Fail**, written on 2026-12-03.
 
 **Outcome: B, article only.** The owner agreed on 2026-12-03.
 
 - No lab was implemented, and `experiments/decision-correctness` was not created.
 - No model was called and no paid run was made.
-- Nothing here has been published or approved as an AgentProbe Lab or article.
 
-This folder is the evidence base for a later article.
+Read the published article, [Why AI Agents Fail Even When Tool Calls Succeed](https://agentprobe.dev/blog/ai-agent-decision-failures/).
 
 | File | Contents |
 |---|---|
@@ -205,6 +204,5 @@ Two notes on applying the rule:
 | Proposed experiment | None |
 | Offline implementation | None |
 | Pilot execution | None; no paid calls |
-| Article | Not written; see [`ARTICLE_OUTLINE.md`](ARTICLE_OUTLINE.md) |
-| Publication approved | No |
+| Article | Published on AgentProbe. See the [original outline](ARTICLE_OUTLINE.md) |
 | Applicability to a specific platform | Assessed separately for a private platform; not included here |
