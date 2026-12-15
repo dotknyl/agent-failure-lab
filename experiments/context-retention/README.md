@@ -1,5 +1,8 @@
 # Context Retention Failure Lab: missing, truncated and ignored tool evidence
 
+Read the [AgentProbe Lab report](https://agentprobe.dev/lab/context-retention-under-automatic-compaction/) for the results and limitations.
+For a walkthrough of the diagnostic process, see [Context Rot in AI Agents](https://agentprobe.dev/blog/context-rot-ai-agents-compaction-test/).
+
 **Question.** When an agent repeats tool calls or reaches a wrong conclusion during a long workflow, was the
 critical evidence lost during compaction, or was it still in the request and used incorrectly?
 
@@ -7,7 +10,7 @@ This Lab runs one agent through a read-only API incident investigation with auto
 compaction, records exactly what reached the model at every step, and lets you tell those two cases apart.
 
 > **Status: small pilot complete, reviewed and recorded (2026-11-13). Experimental research, not a validated
-> benchmark, and not published as an AgentProbe Lab.** One focused sanity run and three natural investigations
+> benchmark.** One focused sanity run and three natural investigations
 > with `gpt-6-luna` on one synthetic incident. Nothing here estimates a failure rate or generalizes beyond this
 > model, incident and configuration.
 >
