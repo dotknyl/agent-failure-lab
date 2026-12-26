@@ -1,0 +1,29 @@
+[project]
+name = "retrylab"
+version = "0.1.0"
+description = "What runs again when one LangGraph tool fails: error conversion, node retry, checkpoint continuation and duplicate effects"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph==1.3.6",
+    "langgraph-prebuilt==1.2.0",
+    "langgraph-checkpoint==4.4.2",
+    "langgraph-checkpoint-sqlite==3.2.0",
+    "langchain-core==1.9.6",
+]
+
+[project.scripts]
+retrylab = "retrylab.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]

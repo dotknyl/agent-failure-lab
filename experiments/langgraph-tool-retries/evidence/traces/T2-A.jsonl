@@ -1,0 +1,14 @@
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "charge_card", "tool_call_id": "call-charge_card"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 4, "event_type": "tool_started", "tool_name": "charge_card", "tool_call_id": "call-charge_card", "operation_id": "charge:order-1", "node_attempt": 1}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 5, "event_type": "write_attempted", "tool_name": "charge_card", "tool_call_id": "call-charge_card", "operation_id": "charge:order-1"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 6, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 7, "event_type": "tool_started", "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock", "operation_id": "reserve:order-1", "node_attempt": 1}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 8, "event_type": "write_committed", "tool_name": "charge_card", "tool_call_id": "call-charge_card", "operation_id": "charge:order-1"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 9, "event_type": "tool_completed", "node_name": "tools", "node_execution": 1, "tool_name": "charge_card", "tool_call_id": "call-charge_card"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 10, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock", "outcome": "TransientToolError"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 11, "event_type": "node_failed", "node_name": "tools", "node_execution": 1, "outcome": "TransientToolError"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 12, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["__error__"]}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 13, "event_type": "invocation_failed", "outcome": "TransientToolError"}
+{"run_id": "T2-A-r01", "scenario": "T2-A", "sequence": 14, "event_type": "checkpoint_inspected", "next_nodes": ["tools"], "pending_writes": ["tools:__error__"]}

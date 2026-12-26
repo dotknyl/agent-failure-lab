@@ -1,0 +1,23 @@
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 2, "event_type": "node_started", "node_name": "charge_node", "node_execution": 1}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 3, "event_type": "node_started", "node_name": "stock_node", "node_execution": 1}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 4, "event_type": "tool_dispatched", "node_name": "charge_node", "node_execution": 1, "tool_name": "charge_card", "tool_call_id": "call-charge_card"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 5, "event_type": "tool_started", "tool_name": "charge_card", "tool_call_id": "call-charge_card", "operation_id": "charge:order-1", "node_attempt": 1}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 6, "event_type": "write_attempted", "tool_name": "charge_card", "tool_call_id": "call-charge_card", "operation_id": "charge:order-1"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 7, "event_type": "tool_dispatched", "node_name": "stock_node", "node_execution": 1, "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 8, "event_type": "tool_started", "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock", "operation_id": "reserve:order-1", "node_attempt": 1}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 9, "event_type": "write_committed", "tool_name": "charge_card", "tool_call_id": "call-charge_card", "operation_id": "charge:order-1"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 10, "event_type": "tool_completed", "node_name": "charge_node", "node_execution": 1, "tool_name": "charge_card", "tool_call_id": "call-charge_card"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 11, "event_type": "node_completed", "node_name": "charge_node", "node_execution": 1}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 12, "event_type": "checkpoint_write_saved", "node_name": "charge_node", "channels": ["charge_messages"]}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 13, "event_type": "tool_failed", "node_name": "stock_node", "node_execution": 1, "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock", "outcome": "TransientToolError"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 14, "event_type": "node_failed", "node_name": "stock_node", "node_execution": 1, "outcome": "TransientToolError"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 15, "event_type": "node_started", "node_name": "stock_node", "node_execution": 2}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 16, "event_type": "tool_dispatched", "node_name": "stock_node", "node_execution": 2, "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 17, "event_type": "tool_started", "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock", "operation_id": "reserve:order-1", "node_attempt": 2}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 18, "event_type": "write_attempted", "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock", "operation_id": "reserve:order-1"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 19, "event_type": "write_committed", "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock", "operation_id": "reserve:order-1"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 20, "event_type": "tool_completed", "node_name": "stock_node", "node_execution": 2, "tool_name": "reserve_stock", "tool_call_id": "call-reserve_stock"}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 21, "event_type": "node_completed", "node_name": "stock_node", "node_execution": 2}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 22, "event_type": "checkpoint_write_saved", "node_name": "stock_node", "channels": ["stock_messages"]}
+{"run_id": "T3-C-r01", "scenario": "T3-C", "sequence": 23, "event_type": "invocation_completed"}
