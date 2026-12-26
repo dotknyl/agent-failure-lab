@@ -201,6 +201,7 @@ uv run retrylab run                 # regenerate evidence/
 | [`evidence/summary.json`](evidence/summary.json) | Configuration and observations for every scenario, with package versions |
 | [`evidence/RESULTS.md`](evidence/RESULTS.md) | The result tables, generated from the summary |
 | [`evidence/traces/`](evidence/traces/) | The first run of each scenario, one event per line |
+| [`EVIDENCE_SUMMARY.md`](EVIDENCE_SUMMARY.md) | Each finding with its configuration, limits and evidence, for citing |
 | [`src/retrylab/scenarios.py`](src/retrylab/scenarios.py) | The matrix and the graphs |
 
 Tested versions: `langgraph` 1.3.6, `langgraph-prebuilt` 1.2.0, `langgraph-checkpoint` 4.4.2,
