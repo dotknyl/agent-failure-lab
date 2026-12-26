@@ -18,7 +18,8 @@ Measured on `langgraph` 1.3.6 and `langgraph-prebuilt` 1.2.0, sync execution, 20
 2. **Continuing from a checkpoint did the same.** After `invoke(None)`, a single `ToolNode` ran the charge again
    (T3-B). A checkpointer alone did not protect a completed tool call.
 3. **Putting each tool in its own node prevented it under both mechanisms.** The charge ran once with a retry (T3-C)
-   and once with a continuation (T3-A). The node boundary decided the result, not the recovery mechanism.
+   and once with a continuation (T3-A). In these runs the charge node's output was saved before the other tool failed.
+   Under that condition the node boundary decided the result, not the recovery mechanism.
 4. **A converted error is never retried.** With `handle_tool_errors=True` the policy did nothing: the graph completed
    although the stock was never reserved (T2-C).
 5. **A unique operation key stopped the second charge, not the second execution.** The tool still ran twice and
@@ -27,7 +28,8 @@ Measured on `langgraph` 1.3.6 and `langgraph-prebuilt` 1.2.0, sync execution, 20
 ## Results at a glance
 
 Tool A is `charge_card`, which always succeeds. Tool B is `reserve_stock`, which fails the first time it runs.
-"Starts" counts entries into the tool body.
+"Starts" counts entries into the tool body. "Propagate" means `handle_tool_errors=False`. The default setting also
+lets errors raised by the tool itself escape (see [T1](#tool-error-handling)), so those rows are relevant to it too.
 
 | ID | Topology | Tool errors | Recovery | Node executions | A starts | B starts | Charge writes attempted | Charges committed | Outcome |
 |---|---|---|---|---|---:|---:|---:|---:|---|
@@ -115,7 +117,9 @@ After B failed, the checkpoint held different things:
 
 **Documented.** LangGraph saves the writes of nodes that completed in a super-step where another node failed, and
 does not run those nodes again on resume ([checkpointers][docs-checkpointers]). A retry re-runs the entire node
-function ([fault tolerance][docs-fault]). Neither page says what this means for several calls in one `ToolNode`.
+function ([fault tolerance][docs-fault]). The [graph API page][docs-graph] calls a node "a checkpoint and retry
+boundary" and says a plain function inside a node re-runs whenever the node does. None of these pages mentions
+`ToolNode`. This Lab measures what the rule means when one `ToolNode` holds several calls.
 
 **Interpretation.** The saved unit is a node's output. `ToolNode` runs its calls with
 [`executor.map`][toolnode-map] and returns one combined result. If one call raises, there is no node output, and the
@@ -129,7 +133,7 @@ a tool that it has run before.
 
 **Continue with `None`, not with the input.** T3-D sent the same input again on the failed thread instead of `None`.
 Both nodes ran again and the card was charged twice. The final state contained one charge message, so the message
-history did not show the second charge.
+history showed only one of the two charges.
 
 ## Duplicate writes and idempotency
 
@@ -230,11 +234,15 @@ Repeated execution in a batched `ToolNode` had already been measured. In
 This Lab adds the error-conversion matrix, the difference between dispatch and execution, the saved checkpoint
 writes next to the execution counts, and evidence on 1.3.6 that CI regenerates.
 
+One article with a closely related title,
+[One Tool Failed. What Happened to the Other Four?](https://pub.towardsai.net/one-tool-failed-what-happened-to-the-other-four-7e1d56e28af1),
+could not be opened (HTTP 403), so its content is not reflected here.
+
 ## References
 
 Source links point to the commits of the tested releases. The installed files were compared with them and match.
 
-- [Fault tolerance][docs-fault], [checkpointers][docs-checkpointers] and
+- [Fault tolerance][docs-fault], [checkpointers][docs-checkpointers], [graph API][docs-graph] and
   [`ToolNode` reference](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolNode), read 2026-12-26
 - `ToolNode`: [default error handler][default-handler], [error conversion][conversion],
   [sync execution][toolnode-map], [async execution][toolnode-gather]
@@ -244,6 +252,7 @@ Source links point to the commits of the tested releases. The installed files we
 
 [docs-fault]: https://docs.langchain.com/oss/python/langgraph/fault-tolerance
 [docs-checkpointers]: https://docs.langchain.com/oss/python/langgraph/checkpointers
+[docs-graph]: https://docs.langchain.com/oss/python/langgraph/graph-api
 [default-handler]: https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L405-L413
 [conversion]: https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L1031-L1063
 [toolnode-map]: https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L861-L868
