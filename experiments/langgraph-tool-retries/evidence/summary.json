@@ -1,0 +1,1268 @@
+{
+  "packages": {
+    "langgraph": "1.3.6",
+    "langgraph-prebuilt": "1.2.0",
+    "langgraph-checkpoint": "4.4.2",
+    "langgraph-checkpoint-sqlite": "3.2.0",
+    "langchain-core": "1.9.6",
+    "pytest": "9.2.0"
+  },
+  "runs_per_scenario": 20,
+  "scenarios": {
+    "T1-default-args-noretry": {
+      "config": {
+        "handle_tool_errors": "default",
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "invalid arguments"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {},
+          "outcome": "completed",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [
+            {
+              "content": "Error invoking tool 'always_fails' with kwargs {'quantity': 'many'} with error:\n quantity: Input should be a valid integer, unable to parse string as an integer\n Please fix the error and try again.",
+              "status": "error",
+              "tool": "always_fails"
+            }
+          ],
+          "tool_start_node_attempts": {},
+          "tool_starts": {},
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-default-args-retry": {
+      "config": {
+        "handle_tool_errors": "default",
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "invalid arguments"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {},
+          "outcome": "completed",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [
+            {
+              "content": "Error invoking tool 'always_fails' with kwargs {'quantity': 'many'} with error:\n quantity: Input should be a valid integer, unable to parse string as an integer\n Please fix the error and try again.",
+              "status": "error",
+              "tool": "always_fails"
+            }
+          ],
+          "tool_start_node_attempts": {},
+          "tool_starts": {},
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-default-exec-noretry": {
+      "config": {
+        "handle_tool_errors": "default",
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "execution exception"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "raised TransientToolError",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [],
+          "tool_start_node_attempts": {
+            "always_fails": [
+              1
+            ]
+          },
+          "tool_starts": {
+            "always_fails": 1
+          },
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-default-exec-retry": {
+      "config": {
+        "handle_tool_errors": "default",
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "execution exception"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 2
+          },
+          "node_failures": {
+            "tools": 2
+          },
+          "outcome": "raised TransientToolError",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 2
+          },
+          "tool_failures": {
+            "always_fails": 2
+          },
+          "tool_messages": [],
+          "tool_start_node_attempts": {
+            "always_fails": [
+              1,
+              2
+            ]
+          },
+          "tool_starts": {
+            "always_fails": 2
+          },
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-true-args-noretry": {
+      "config": {
+        "handle_tool_errors": true,
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "invalid arguments"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {},
+          "outcome": "completed",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [
+            {
+              "content": "Error: ToolInvocationError(\"Error invoking tool 'always_fails' with kwargs {'quantity': 'many'} with error:\\n quantity: Input should be a valid integer, unable to parse string as an integer\\n Please fix the error and try again.\")\n Please fix your mistakes.",
+              "status": "error",
+              "tool": "always_fails"
+            }
+          ],
+          "tool_start_node_attempts": {},
+          "tool_starts": {},
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-true-args-retry": {
+      "config": {
+        "handle_tool_errors": true,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "invalid arguments"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {},
+          "outcome": "completed",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [
+            {
+              "content": "Error: ToolInvocationError(\"Error invoking tool 'always_fails' with kwargs {'quantity': 'many'} with error:\\n quantity: Input should be a valid integer, unable to parse string as an integer\\n Please fix the error and try again.\")\n Please fix your mistakes.",
+              "status": "error",
+              "tool": "always_fails"
+            }
+          ],
+          "tool_start_node_attempts": {},
+          "tool_starts": {},
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-true-exec-noretry": {
+      "config": {
+        "handle_tool_errors": true,
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "execution exception"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {},
+          "outcome": "completed",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [
+            {
+              "content": "Error: TransientToolError('stock service unavailable')\n Please fix your mistakes.",
+              "status": "error",
+              "tool": "always_fails"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "always_fails": [
+              1
+            ]
+          },
+          "tool_starts": {
+            "always_fails": 1
+          },
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-true-exec-retry": {
+      "config": {
+        "handle_tool_errors": true,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "execution exception"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {},
+          "outcome": "completed",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [
+            {
+              "content": "Error: TransientToolError('stock service unavailable')\n Please fix your mistakes.",
+              "status": "error",
+              "tool": "always_fails"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "always_fails": [
+              1
+            ]
+          },
+          "tool_starts": {
+            "always_fails": 1
+          },
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-false-args-noretry": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "invalid arguments"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "ToolInvocationError",
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "raised ToolInvocationError",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [],
+          "tool_start_node_attempts": {},
+          "tool_starts": {},
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-false-args-retry": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "invalid arguments"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "ToolInvocationError",
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 2
+          },
+          "node_failures": {
+            "tools": 2
+          },
+          "outcome": "raised ToolInvocationError",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 2
+          },
+          "tool_failures": {
+            "always_fails": 2
+          },
+          "tool_messages": [],
+          "tool_start_node_attempts": {},
+          "tool_starts": {},
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-false-exec-noretry": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "execution exception"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "raised TransientToolError",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 1
+          },
+          "tool_failures": {
+            "always_fails": 1
+          },
+          "tool_messages": [],
+          "tool_start_node_attempts": {
+            "always_fails": [
+              1
+            ]
+          },
+          "tool_starts": {
+            "always_fails": 1
+          },
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T1-false-exec-retry": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "execution exception"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {},
+          "node_executions": {
+            "tools": 2
+          },
+          "node_failures": {
+            "tools": 2
+          },
+          "outcome": "raised TransientToolError",
+          "tool_completions": {},
+          "tool_dispatches": {
+            "always_fails": 2
+          },
+          "tool_failures": {
+            "always_fails": 2
+          },
+          "tool_messages": [],
+          "tool_start_node_attempts": {
+            "always_fails": [
+              1,
+              2
+            ]
+          },
+          "tool_starts": {
+            "always_fails": 2
+          },
+          "writes_attempted": {},
+          "writes_committed": {},
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T2-A": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {
+            "charge:order-1": 1
+          },
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "raised TransientToolError",
+          "tool_completions": {
+            "charge_card": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 1,
+            "reserve_stock": 1
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1
+            ],
+            "reserve_stock": [
+              1
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 1,
+            "reserve_stock": 1
+          },
+          "writes_attempted": {
+            "charge:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T2-B": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "node_executions": {
+            "tools": 2
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 2,
+            "reserve_stock": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "reserved order-1",
+              "status": "success",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1,
+              2
+            ],
+            "reserve_stock": [
+              1,
+              2
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "writes_attempted": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T2-C": {
+      "config": {
+        "handle_tool_errors": true,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {
+            "charge:order-1": 1
+          },
+          "node_executions": {
+            "tools": 1
+          },
+          "node_failures": {},
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 1,
+            "reserve_stock": 1
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "Error: TransientToolError('stock service unavailable')\n Please fix your mistakes.",
+              "status": "error",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1
+            ],
+            "reserve_stock": [
+              1
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 1,
+            "reserve_stock": 1
+          },
+          "writes_attempted": {
+            "charge:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T3-A": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": false,
+        "topology": "sibling nodes",
+        "after_failure": "invoke(None)",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "stock_node"
+            ],
+            "pending_writes": [
+              "charge_node:charge_messages",
+              "stock_node:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "node_executions": {
+            "charge_node": 1,
+            "stock_node": 2
+          },
+          "node_failures": {
+            "stock_node": 1
+          },
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 1,
+            "reserve_stock": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 1,
+            "reserve_stock": 2
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "reserved order-1",
+              "status": "success",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1
+            ],
+            "reserve_stock": [
+              1,
+              1
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 1,
+            "reserve_stock": 2
+          },
+          "writes_attempted": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T3-B": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": false,
+        "topology": "one ToolNode",
+        "after_failure": "invoke(None)",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "tools"
+            ],
+            "pending_writes": [
+              "tools:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "node_executions": {
+            "tools": 2
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 2,
+            "reserve_stock": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "reserved order-1",
+              "status": "success",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1,
+              1
+            ],
+            "reserve_stock": [
+              1,
+              1
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "writes_attempted": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T3-C": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": true,
+        "topology": "sibling nodes",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "node_executions": {
+            "charge_node": 1,
+            "stock_node": 2
+          },
+          "node_failures": {
+            "stock_node": 1
+          },
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 1,
+            "reserve_stock": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 1,
+            "reserve_stock": 2
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "reserved order-1",
+              "status": "success",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1
+            ],
+            "reserve_stock": [
+              1,
+              2
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 1,
+            "reserve_stock": 2
+          },
+          "writes_attempted": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T3-D": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": false,
+        "topology": "sibling nodes",
+        "after_failure": "same input again",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": {
+            "next_nodes": [
+              "stock_node"
+            ],
+            "pending_writes": [
+              "charge_node:charge_messages",
+              "stock_node:__error__"
+            ]
+          },
+          "first_error": "TransientToolError",
+          "ledger_rows": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "node_executions": {
+            "charge_node": 2,
+            "stock_node": 2
+          },
+          "node_failures": {
+            "stock_node": 1
+          },
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 2,
+            "reserve_stock": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "reserved order-1",
+              "status": "success",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1,
+              1
+            ],
+            "reserve_stock": [
+              1,
+              1
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "writes_attempted": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T4-A": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": false,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "node_executions": {
+            "tools": 2
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 2,
+            "reserve_stock": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "reserved order-1",
+              "status": "success",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1,
+              2
+            ],
+            "reserve_stock": [
+              1,
+              2
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "writes_attempted": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_deduplicated": {}
+        }
+      ]
+    },
+    "T4-B": {
+      "config": {
+        "handle_tool_errors": false,
+        "retry": true,
+        "topology": "one ToolNode",
+        "after_failure": "stop",
+        "unique_key": true,
+        "fault": "B fails once"
+      },
+      "consistent": true,
+      "observations": [
+        {
+          "runs": 20,
+          "after_first_failure": null,
+          "first_error": null,
+          "ledger_rows": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "node_executions": {
+            "tools": 2
+          },
+          "node_failures": {
+            "tools": 1
+          },
+          "outcome": "completed",
+          "tool_completions": {
+            "charge_card": 2,
+            "reserve_stock": 1
+          },
+          "tool_dispatches": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "tool_failures": {
+            "reserve_stock": 1
+          },
+          "tool_messages": [
+            {
+              "content": "charged order-1",
+              "status": "success",
+              "tool": "charge_card"
+            },
+            {
+              "content": "reserved order-1",
+              "status": "success",
+              "tool": "reserve_stock"
+            }
+          ],
+          "tool_start_node_attempts": {
+            "charge_card": [
+              1,
+              2
+            ],
+            "reserve_stock": [
+              1,
+              2
+            ]
+          },
+          "tool_starts": {
+            "charge_card": 2,
+            "reserve_stock": 2
+          },
+          "writes_attempted": {
+            "charge:order-1": 2,
+            "reserve:order-1": 1
+          },
+          "writes_committed": {
+            "charge:order-1": 1,
+            "reserve:order-1": 1
+          },
+          "writes_deduplicated": {
+            "charge:order-1": 1
+          }
+        }
+      ]
+    }
+  }
+}

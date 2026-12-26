@@ -1,0 +1,110 @@
+{"run_id": "T1-default-args-noretry-r01", "scenario": "T1-default-args-noretry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-default-args-noretry-r01", "scenario": "T1-default-args-noretry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-default-args-noretry-r01", "scenario": "T1-default-args-noretry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-default-args-noretry-r01", "scenario": "T1-default-args-noretry", "sequence": 4, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "ValidationError"}
+{"run_id": "T1-default-args-noretry-r01", "scenario": "T1-default-args-noretry", "sequence": 5, "event_type": "node_completed", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-default-args-noretry-r01", "scenario": "T1-default-args-noretry", "sequence": 6, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["messages"]}
+{"run_id": "T1-default-args-noretry-r01", "scenario": "T1-default-args-noretry", "sequence": 7, "event_type": "invocation_completed"}
+{"run_id": "T1-default-args-retry-r01", "scenario": "T1-default-args-retry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-default-args-retry-r01", "scenario": "T1-default-args-retry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-default-args-retry-r01", "scenario": "T1-default-args-retry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-default-args-retry-r01", "scenario": "T1-default-args-retry", "sequence": 4, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "ValidationError"}
+{"run_id": "T1-default-args-retry-r01", "scenario": "T1-default-args-retry", "sequence": 5, "event_type": "node_completed", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-default-args-retry-r01", "scenario": "T1-default-args-retry", "sequence": 6, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["messages"]}
+{"run_id": "T1-default-args-retry-r01", "scenario": "T1-default-args-retry", "sequence": 7, "event_type": "invocation_completed"}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 4, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 1}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 5, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 6, "event_type": "node_failed", "node_name": "tools", "node_execution": 1, "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 7, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["__error__"]}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 8, "event_type": "invocation_failed", "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-noretry-r01", "scenario": "T1-default-exec-noretry", "sequence": 9, "event_type": "checkpoint_inspected", "next_nodes": ["tools"], "pending_writes": ["tools:__error__"]}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 4, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 1}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 5, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 6, "event_type": "node_failed", "node_name": "tools", "node_execution": 1, "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 7, "event_type": "node_started", "node_name": "tools", "node_execution": 2}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 8, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 2, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 9, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 2}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 10, "event_type": "tool_failed", "node_name": "tools", "node_execution": 2, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 11, "event_type": "node_failed", "node_name": "tools", "node_execution": 2, "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 12, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["__error__"]}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 13, "event_type": "invocation_failed", "outcome": "TransientToolError"}
+{"run_id": "T1-default-exec-retry-r01", "scenario": "T1-default-exec-retry", "sequence": 14, "event_type": "checkpoint_inspected", "next_nodes": ["tools"], "pending_writes": ["tools:__error__"]}
+{"run_id": "T1-true-args-noretry-r01", "scenario": "T1-true-args-noretry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-true-args-noretry-r01", "scenario": "T1-true-args-noretry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-args-noretry-r01", "scenario": "T1-true-args-noretry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-true-args-noretry-r01", "scenario": "T1-true-args-noretry", "sequence": 4, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "ValidationError"}
+{"run_id": "T1-true-args-noretry-r01", "scenario": "T1-true-args-noretry", "sequence": 5, "event_type": "node_completed", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-args-noretry-r01", "scenario": "T1-true-args-noretry", "sequence": 6, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["messages"]}
+{"run_id": "T1-true-args-noretry-r01", "scenario": "T1-true-args-noretry", "sequence": 7, "event_type": "invocation_completed"}
+{"run_id": "T1-true-args-retry-r01", "scenario": "T1-true-args-retry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-true-args-retry-r01", "scenario": "T1-true-args-retry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-args-retry-r01", "scenario": "T1-true-args-retry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-true-args-retry-r01", "scenario": "T1-true-args-retry", "sequence": 4, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "ValidationError"}
+{"run_id": "T1-true-args-retry-r01", "scenario": "T1-true-args-retry", "sequence": 5, "event_type": "node_completed", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-args-retry-r01", "scenario": "T1-true-args-retry", "sequence": 6, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["messages"]}
+{"run_id": "T1-true-args-retry-r01", "scenario": "T1-true-args-retry", "sequence": 7, "event_type": "invocation_completed"}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 4, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 1}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 5, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 6, "event_type": "node_completed", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 7, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["messages"]}
+{"run_id": "T1-true-exec-noretry-r01", "scenario": "T1-true-exec-noretry", "sequence": 8, "event_type": "invocation_completed"}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 4, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 1}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 5, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 6, "event_type": "node_completed", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 7, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["messages"]}
+{"run_id": "T1-true-exec-retry-r01", "scenario": "T1-true-exec-retry", "sequence": 8, "event_type": "invocation_completed"}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 4, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "ValidationError"}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 5, "event_type": "node_failed", "node_name": "tools", "node_execution": 1, "outcome": "ToolInvocationError"}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 6, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["__error__"]}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 7, "event_type": "invocation_failed", "outcome": "ToolInvocationError"}
+{"run_id": "T1-false-args-noretry-r01", "scenario": "T1-false-args-noretry", "sequence": 8, "event_type": "checkpoint_inspected", "next_nodes": ["tools"], "pending_writes": ["tools:__error__"]}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 4, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "ValidationError"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 5, "event_type": "node_failed", "node_name": "tools", "node_execution": 1, "outcome": "ToolInvocationError"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 6, "event_type": "node_started", "node_name": "tools", "node_execution": 2}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 7, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 2, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 8, "event_type": "tool_failed", "node_name": "tools", "node_execution": 2, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "ValidationError"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 9, "event_type": "node_failed", "node_name": "tools", "node_execution": 2, "outcome": "ToolInvocationError"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 10, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["__error__"]}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 11, "event_type": "invocation_failed", "outcome": "ToolInvocationError"}
+{"run_id": "T1-false-args-retry-r01", "scenario": "T1-false-args-retry", "sequence": 12, "event_type": "checkpoint_inspected", "next_nodes": ["tools"], "pending_writes": ["tools:__error__"]}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 4, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 1}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 5, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 6, "event_type": "node_failed", "node_name": "tools", "node_execution": 1, "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 7, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["__error__"]}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 8, "event_type": "invocation_failed", "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-noretry-r01", "scenario": "T1-false-exec-noretry", "sequence": 9, "event_type": "checkpoint_inspected", "next_nodes": ["tools"], "pending_writes": ["tools:__error__"]}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 1, "event_type": "invocation_started"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 2, "event_type": "node_started", "node_name": "tools", "node_execution": 1}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 3, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 4, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 1}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 5, "event_type": "tool_failed", "node_name": "tools", "node_execution": 1, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 6, "event_type": "node_failed", "node_name": "tools", "node_execution": 1, "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 7, "event_type": "node_started", "node_name": "tools", "node_execution": 2}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 8, "event_type": "tool_dispatched", "node_name": "tools", "node_execution": 2, "tool_name": "always_fails", "tool_call_id": "call-always_fails"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 9, "event_type": "tool_started", "tool_name": "always_fails", "tool_call_id": "call-always_fails", "node_attempt": 2}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 10, "event_type": "tool_failed", "node_name": "tools", "node_execution": 2, "tool_name": "always_fails", "tool_call_id": "call-always_fails", "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 11, "event_type": "node_failed", "node_name": "tools", "node_execution": 2, "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 12, "event_type": "checkpoint_write_saved", "node_name": "tools", "channels": ["__error__"]}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 13, "event_type": "invocation_failed", "outcome": "TransientToolError"}
+{"run_id": "T1-false-exec-retry-r01", "scenario": "T1-false-exec-retry", "sequence": 14, "event_type": "checkpoint_inspected", "next_nodes": ["tools"], "pending_writes": ["tools:__error__"]}

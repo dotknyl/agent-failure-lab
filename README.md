@@ -20,6 +20,15 @@ You can replay the recordings offline. Running inference again incurs model char
 - Recordings: [`runs/`](experiments/context-retention/runs/) (see [`runs/README.md`](experiments/context-retention/runs/README.md))
 - Offline replay and tests: [Quick start](experiments/context-retention/README.md#quick-start-offline)
 
+### [LangGraph Tool Retries: What Actually Runs Again When One Tool Fails?](experiments/langgraph-tool-retries/)
+
+When one of several tool calls fails, which ones execute again? This experiment counts tool executions, node
+executions and committed effects under error conversion, node retries and checkpoint continuation. It uses the real
+LangGraph runtime with fake tools, needs no model or API key, and can be rerun offline. Not yet published on AgentProbe.
+
+- Results, method and limitations: [`README.md`](experiments/langgraph-tool-retries/README.md)
+- Recorded evidence: [`evidence/`](experiments/langgraph-tool-retries/evidence/)
+
 ## Research notes
 
 ### [Why AI Agents Fail Even When Tool Calls Succeed](https://agentprobe.dev/blog/ai-agent-decision-failures/)
