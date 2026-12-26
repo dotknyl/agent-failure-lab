@@ -1,7 +1,7 @@
 # Evidence summary for the article
 
 For whoever revises the article on LangGraph tool retries. Every number here comes from the generated evidence at commit
-[`4c98f08`](https://github.com/dotknyl/agent-failure-lab/tree/4c98f08ee1217f32e4a0b14b65671be7a23bf6fd/experiments/langgraph-tool-retries).
+[`fa0bc6b`](https://github.com/dotknyl/agent-failure-lab/tree/fa0bc6b4e85c3498bccb1be162863e92b9d8079f/experiments/langgraph-tool-retries).
 
 ## Sources to import
 
@@ -10,12 +10,12 @@ source reads it whole. `evidence/summary.json` is longer than that (33,063) and 
 results, so it is left out on purpose.
 
 ```text
-https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671be7a23bf6fd/experiments/langgraph-tool-retries/README.md
-https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671be7a23bf6fd/experiments/langgraph-tool-retries/evidence/RESULTS.md
-https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671be7a23bf6fd/experiments/langgraph-tool-retries/evidence/traces/T2-B.jsonl
-https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671be7a23bf6fd/experiments/langgraph-tool-retries/evidence/traces/T3-A.jsonl
-https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671be7a23bf6fd/experiments/langgraph-tool-retries/evidence/traces/T3-B.jsonl
-https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671be7a23bf6fd/experiments/langgraph-tool-retries/evidence/traces/T4-B.jsonl
+https://github.com/dotknyl/agent-failure-lab/blob/fa0bc6b4e85c3498bccb1be162863e92b9d8079f/experiments/langgraph-tool-retries/README.md
+https://github.com/dotknyl/agent-failure-lab/blob/fa0bc6b4e85c3498bccb1be162863e92b9d8079f/experiments/langgraph-tool-retries/evidence/RESULTS.md
+https://github.com/dotknyl/agent-failure-lab/blob/fa0bc6b4e85c3498bccb1be162863e92b9d8079f/experiments/langgraph-tool-retries/evidence/traces/T2-B.jsonl
+https://github.com/dotknyl/agent-failure-lab/blob/fa0bc6b4e85c3498bccb1be162863e92b9d8079f/experiments/langgraph-tool-retries/evidence/traces/T3-A.jsonl
+https://github.com/dotknyl/agent-failure-lab/blob/fa0bc6b4e85c3498bccb1be162863e92b9d8079f/experiments/langgraph-tool-retries/evidence/traces/T3-B.jsonl
+https://github.com/dotknyl/agent-failure-lab/blob/fa0bc6b4e85c3498bccb1be162863e92b9d8079f/experiments/langgraph-tool-retries/evidence/traces/T4-B.jsonl
 ```
 
 ## Conditions that apply to every finding
@@ -45,16 +45,19 @@ https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671b
 - **Observed:** A started 2 times; 2 charges committed. After the failure the only pending write was the error.
 - **Supported claim:** "Adding a checkpointer did not help here. The checkpoint held no result for the successful
   call, so continuing ran it again."
-- **Limits:** sync only; the process was not restarted.
+- **Limits:** sync only; the process was not restarted. An independent [verification package](https://github.com/DQNeoLab/langchain/blob/ca81bb2daa0cffa97530039901bc5bae81014e16/neo-lab-evidence/langgraph-9622/README.md)
+  reported the same for batched calls resumed in a new process on 1.2.22.
 - **Evidence:** `evidence/traces/T3-B.jsonl`, event `checkpoint_inspected`.
 
 ### 3. One node per tool keeps the finished call from running again (T3-A, T3-C)
 
 - **Configuration:** sibling nodes, one tool each; continuation with `invoke(None)` (T3-A) or `RetryPolicy` (T3-C).
 - **Observed:** in both, A started once, B twice, 1 charge committed. In T3-A, A's output was among the pending writes.
-- **Supported claim:** "The node boundary, not the recovery mechanism, decided whether the charge ran again."
-- **Limits:** A's output had been saved before B failed. A failure while A is still running was not tested. Separate
-  nodes do not protect a tool that commits and then fails itself.
+- **Supported claim:** "When the charge node's output was saved before the other tool failed, the node boundary, not
+  the recovery mechanism, decided whether the charge ran again."
+- **Limits:** a failure while A is still running was not tested. Separate nodes do not protect a tool that commits and
+  then fails itself. Isolating each call with `Send` had already been measured in issue #9622 (1.2.20) and in the
+  [verification package](https://github.com/DQNeoLab/langchain/blob/ca81bb2daa0cffa97530039901bc5bae81014e16/neo-lab-evidence/langgraph-9622/README.md) (1.2.22). This Lab used separately named sibling nodes, not `Send`.
 - **Evidence:** `evidence/traces/T3-A.jsonl`, sequence 12, 17 and 19; `evidence/RESULTS.md`, rows T3-A and T3-C.
 
 ### 4. A converted error is not retried (T1, T2-C)
@@ -81,21 +84,27 @@ https://github.com/dotknyl/agent-failure-lab/blob/4c98f08ee1217f32e4a0b14b65671b
 - **Configuration:** T2-B with a plain insert (T4-A) or a unique index on `charge:{order_id}` (T4-B).
 - **Observed:** A started 2 times and attempted 2 writes in both. Charges committed: 2 without the key, 1 with it.
 - **Supported claim:** "Idempotency did not stop the tool from running twice. It stopped the second charge."
-- **Limits:** one local SQLite database. This does not show exactly-once behaviour in a distributed system.
+- **Limits:** one local SQLite database. This does not show exactly-once behaviour in a distributed system. The
+  [verification package](https://github.com/DQNeoLab/langchain/blob/ca81bb2daa0cffa97530039901bc5bae81014e16/neo-lab-evidence/langgraph-9622/README.md) on 1.2.22 had already shown business-side deduplication.
 - **Evidence:** `evidence/traces/T4-B.jsonl`, event `write_deduplicated`; `evidence/RESULTS.md`, rows T4-A and T4-B.
 
 ### 7. Sending the input again is not a continuation (T3-D)
 
 - **Configuration:** the T3-A failure, then the same input on the same thread instead of `None`.
 - **Observed:** both nodes ran again; 2 charges committed; the final state held one charge message.
-- **Supported claim:** "Resubmitting the input re-ran the completed node, and the final messages did not show the
-  second charge."
-- **Limits:** one input shape, with a fixed message ID.
-- **Evidence:** `evidence/RESULTS.md`, row T3-D; `README.md`, "Single ToolNode versus separate graph nodes".
+- **Supported claim:** "Resubmitting the input re-ran the completed node, and the final messages showed only one of the
+  two charges."
+- **Limits:** one input shape, with a fixed message ID. Which of the two runs produced the remaining message was not
+  recorded.
+- **Evidence:** `evidence/RESULTS.md`, row T3-D, for the counts; `evidence/summary.json`, `T3-D`, `tool_messages`, for the
+  single message (not in the import list); `README.md`, "Single ToolNode versus separate graph nodes".
 
 ## Do not claim
 
 - Anything about async execution, timeouts, process crashes or other LangGraph versions.
-- That LangGraph guarantees or documents the `ToolNode` behaviour above. Its documentation says a retry re-runs the
-  whole node; what that means for several calls in one `ToolNode` is our measurement and reading of the source.
+- That LangGraph's documentation describes the `ToolNode` behaviour above. It says a node is
+  ["a checkpoint and retry boundary"](https://docs.langchain.com/oss/python/langgraph/graph-api) and that a retry re-runs
+  the whole node. What that means for several calls in one `ToolNode` is our measurement and reading of the source.
+- That the T2 to T4 results used default error handling. They used `handle_tool_errors=False` unless stated. The default
+  also lets execution errors escape (T1).
 - That separate nodes or a unique key give exactly-once execution.
